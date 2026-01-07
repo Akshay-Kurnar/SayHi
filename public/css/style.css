@@ -1,0 +1,145 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #e0f7fa, #80deea);
+    color: #333;
+    user-select: none; /* disable text select to prevent refresh tricks */
+    overflow: hidden;
+}
+
+.landing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    animation: fadeIn 1s ease;
+}
+
+.landing-container input, .landing-container select {
+    margin: 10px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 80%;
+    max-width: 300px;
+}
+
+.landing-container button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #00bcd4;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.landing-container button:hover {
+    background: #0097a7;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    height: 100vh;
+    animation: fadeIn 1s ease;
+}
+
+.chat-box {
+    width: 90%;
+    max-width: 500px;
+    height: 60vh;
+    border: 2px solid #00bcd4;
+    border-radius: 10px;
+    padding: 10px;
+    background: #ffffffcc;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    animation: popIn 0.5s ease;
+}
+
+.input-area {
+    display: flex;
+    width: 90%;
+    max-width: 500px;
+    margin-bottom: 10px;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.input-area button {
+    margin-left: 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #00bcd4;
+    color: white;
+    cursor: pointer;
+}
+
+.input-area button:hover {
+    background: #0097a7;
+}
+
+.button-area {
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    max-width: 500px;
+    margin-top: 10px;
+}
+
+.button-area button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-area button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.button-area button:hover:not(:disabled) {
+    background: #fb8c00;
+}
+
+p.self {
+    text-align: right;
+    color: #00bcd4;
+    animation: messageFade 0.5s ease;
+}
+
+p.partner {
+    text-align: left;
+    color: #ff9800;
+    animation: messageFade 0.5s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0;} 
+    to {opacity: 1;}
+}
+@keyframes popIn {
+    from {transform: scale(0.9); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+@keyframes messageFade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}

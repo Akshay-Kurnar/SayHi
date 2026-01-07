@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonymous Chat</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="landing-container">
+  <h2>Welcome to Anonymous Chat</h2>
+  <input type="number" id="age" placeholder="Enter your age" required min="10">
+  <select id="gender">
+    <option value="">Select your gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <button id="startBtn">Start Chat</button>
+</div>
+
+<script>
+document.getElementById("startBtn").addEventListener("click", () => {
+  const age = parseInt(document.getElementById("age").value);
+  const gender = document.getElementById("gender").value;
+
+  if (!age || !gender) {
+    alert("Please enter age and select gender");
+    return;
+  }
+
+  // Save profile to localStorage
+  localStorage.setItem("profile", JSON.stringify({ age, gender }));
+  window.location = "chat.html";
+});
+</script>
+</body>
+</html>
